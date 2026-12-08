@@ -1,1 +1,241 @@
-.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Academics Dashboard</title>
+<link rel="shortcut icon" href="D:\eaknnewproject\eakn.png" type="image/x-icon">
+<style>
+    * { box-sizing: border-box; }
+    body { overflow: hidden; font-family: 'Lucida Sans', sans-serif; margin: 0; background: #f4ffee; height: 100vh; display: flex; flex-direction: column; padding: 2px; }
+    .header-bar { display: flex; gap: 2px; margin-bottom: 2px; flex-shrink: 0; }
+    #scrollDnBtn, #scrollUpBtn { height: 25px; font-size: 16px; background: lime; border: none; color: #000; font-weight: bold; cursor: pointer; }
+    #scrollDnBtn { flex: 3; }
+    #scrollUpBtn { flex: 1; }
+    .main-content { display: flex; gap: 2px; flex: 1; min-height: 0; }
+    .tables-section { flex: 3; display: flex; flex-direction: column; min-height: 0; gap: 2px; }
+    .table-container { flex: 0 0 auto; display: flex; flex-direction: column; min-height: 0; }
+    .notes-section { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+    h3 { margin: 0; font-size: 16px; background-color: #00ec00; padding: 2px; color: #fff; text-align: center; flex-shrink: 0; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { border: 1px solid #1fed0c; padding: 0; text-align: center; font-size: 14px; }
+    th { background-color: lime; color: white; }
+    input[type="number"] { width: 100%; height: 100%; border: none; padding: 2px; font-size: 14px; text-align: center; outline: none; display: block; }
+    .checkbox-cell { display: flex; justify-content: center; align-items: center; gap: 0; height: 100%; }
+    input[type="checkbox"] { margin: 0; padding: 0; transform: scale(0.85); cursor: pointer; }
+    tr:nth-child(even) { background-color: #f9f9f9; }
+    .scroll-textbox { flex: 1; width: 100%; border: 1px solid #1fed0c; padding: 5px; resize: none; font-size: 16px; font-family: Arial, sans-serif; background: #fff; outline: none; min-height: 0; }
+    .key-row { background-color: lime !important; color: #fff; font-size: 12px; }
+    .cat-grid { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 2px; min-height: 0; }
+    .cat-box { display: flex; flex-direction: column; min-height: 0; }
+    @media (max-width: 768px) {
+        body { overflow: auto; height: auto; min-height: 100vh; }
+        .main-content { flex-direction: column; }
+        .tables-section { overflow-x: auto; }
+        .cat-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+        .notes-section { min-height: 200px; }
+    }
+</style>
+</head>
+<body>
+    <div class="header-bar">
+        <button id="scrollDnBtn">Academics Dashboard</button>
+        <button id="scrollUpBtn">Other Homework / Notes</button>
+    </div>
+    <div class="main-content">
+        <div class="tables-section">
+            <div class="table-container">
+                <h3>Theory</h3>
+                <table id="theoryTable">
+                    <tr>
+                        <th style="width: 20%;">Subject</th>
+                        <th>A1</th><th>A2</th><th>A3</th><th>A4</th><th>A5</th><th>Cert</th>
+                        <th>IA1</th><th>IA2</th><th>F1</th><th>F2</th><th>End</th>
+                    </tr>
+                    <tr class="key-row">
+                        <td></td>
+                        <td>G S C B</td><td>G S C B</td><td>G S C B</td><td>G S C B</td><td>G S C B</td><td>G S C B</td>
+                        <td>Mark</td><td>Mark</td><td>Ques</td><td>Ques</td><td>S O F</td>
+                    </tr>
+                    <tr data-subject="PE">
+                        <th>Professional Ethics</th>
+                        <td><div class="checkbox-cell"><input type="checkbox"><input type="checkbox"><input type="checkbox"><input type="checkbox"></div></td>
+                        <td><div class="checkbox-cell"><input type="checkbox"><input type="checkbox"><input type="checkbox"><input type="checkbox"></div></td>
+                        <td><div class="checkbox-cell"><input type="checkbox"><input type="checkbox"><input type="checkbox"><input type="checkbox"></div></td>
+                        <td><div class="checkbox-cell"><input type="checkbox"><input type="checkbox"><input type="checkbox"><input type="checkbox"></div></td>
+                        <td><div class="checkbox-cell"><input type="checkbox"><input type="checkbox"><input type="checkbox"><input type="checkbox"></div></td>
+                        <td><div class="checkbox-cell"><input type="checkbox"><input type="checkbox"><input type="checkbox"><input type="checkbox"></div></td>
+                        <td><input type="number"></td><td><input type="number"></td>
+                        <td><input type="number"></td><td><input type="number"></td>
+                        <td><div class="checkbox-cell"><input type="checkbox"><input type="checkbox"><input type="checkbox"></div></td>
+                    </tr>
+                    <tr data-subject="UIUX">
+                        <th>UI/UX Designing</th>
+                        <td><div class="checkbox-cell"><input type="checkbox"><input type="checkbox"><input type="checkbox"><input type="checkbox"></div></td>
+                        <td><div class="checkbox-cell"><input type="checkbox"><input type="checkbox"><input type="checkbox"><input type="checkbox"></div></td>
+                        <td><div class="checkbox-cell"><input type="checkbox"><input type="checkbox"><input type="checkbox"><input type="checkbox"></div></td>
+                        <td><div class="checkbox-cell"><input type="checkbox"><input type="checkbox"><input type="checkbox"><input type="checkbox"></div></td>
+                        <td><div class="checkbox-cell"><input type="checkbox"><input type="checkbox"><input type="checkbox"><input type="checkbox"></div></td>
+                        <td><div class="checkbox-cell"><input type="checkbox"><input type="checkbox"><input type="checkbox"><input type="checkbox"></div></td>
+                        <td><input type="number"></td><td><input type="number"></td>
+                        <td><input type="number"></td><td><input type="number"></td>
+                        <td><div class="checkbox-cell"><input type="checkbox"><input type="checkbox"><input type="checkbox"></div></td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="cat-grid">
+                <div class="cat-box">
+                    <h3>Project &amp; Conference</h3>
+                    <textarea id="ta_proj" class="scroll-textbox" placeholder="Type here..."></textarea>
+                </div>
+                <div class="cat-box">
+                    <h3>Academic &amp; Career</h3>
+                    <textarea id="ta_acad" class="scroll-textbox" placeholder="Type here..."></textarea>
+                </div>
+                <div class="cat-box">
+                    <h3>Personal &amp; Social</h3>
+                    <textarea id="ta_pers" class="scroll-textbox" placeholder="Type here..."></textarea>
+                </div>
+                <div class="cat-box">
+                    <h3>Dev &amp; Creative</h3>
+                    <textarea id="ta_dev" class="scroll-textbox" placeholder="Type here..."></textarea>
+                </div>
+                <div class="cat-box">
+                    <h3>Research &amp; History</h3>
+                    <textarea id="ta_res" class="scroll-textbox" placeholder="Type here..."></textarea>
+                </div>
+                <div class="cat-box">
+                    <h3>Rough &amp; Reference</h3>
+                    <textarea id="ta_rough" class="scroll-textbox" placeholder="Type here..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="notes-section">
+            <h3>Notes / Homework</h3>
+            <textarea id="notesArea" class="scroll-textbox" placeholder="Type here..."></textarea>
+        </div>
+    </div>
+
+<script>
+let db;
+const DN = "AcademicsDashboardDB_PE_UIUX";
+const DV = 1;
+const SN = "fields";
+
+const rq = indexedDB.open(DN, DV);
+
+rq.onupgradeneeded = function(ev) {
+    db = ev.target.result;
+    if (!db.objectStoreNames.contains(SN)) {
+        db.createObjectStore(SN, { keyPath: "id" });
+    }
+};
+
+rq.onsuccess = function(ev) {
+    db = ev.target.result;
+    rf();
+};
+
+function sf(id, vl) {
+    const tx = db.transaction([SN], "readwrite");
+    const st = tx.objectStore(SN);
+    st.put({ id: id, value: vl });
+}
+
+function rf() {
+    const tx = db.transaction([SN], "readonly");
+    const st = tx.objectStore(SN);
+    const ra = st.getAll();
+    ra.onsuccess = function() {
+        ra.result.forEach(it => {
+            const el = document.getElementById(it.id);
+            if (el) {
+                if (el.type === "checkbox") el.checked = it.value;
+                else {
+                    el.value = it.value;
+                    if (el.type === "number") uc(el);
+                }
+            }
+        });
+    };
+}
+
+function uc(ip) {
+    let vl = parseInt(ip.value);
+    const cl = ip.parentElement;
+    const rw = cl.parentElement;
+    const ci = Array.from(rw.children).indexOf(cl);
+    if (ci === 7 || ci === 8) {
+        ip.style.color = (!isNaN(vl) && vl < 60) ? 'red' : 'black';
+    }
+}
+
+let ai = document.querySelectorAll("#theoryTable input, #notesArea");
+ai.forEach((el, ix) => {
+    if (!el.id) el.id = "field_" + ix;
+    if (el.type === "checkbox") {
+        el.addEventListener("change", () => sf(el.id, el.checked));
+    } else {
+        el.addEventListener("input", () => sf(el.id, el.value));
+    }
+});
+
+document.querySelectorAll('#theoryTable input[type="number"]').forEach(ip => {
+    ip.addEventListener('input', () => {
+        let vl = parseInt(ip.value);
+        let mn = parseInt(ip.min) || 0;
+        let mx = parseInt(ip.max) || 100;
+        if (!isNaN(vl)) {
+            if (vl < mn) ip.value = mn;
+            if (vl > mx) ip.value = mx;
+        }
+        uc(ip);
+    });
+});
+
+let d2;
+const D2 = "CategoryTextAreasDB";
+const V2 = 1;
+const S2 = "areasStore";
+
+const r2 = indexedDB.open(D2, V2);
+
+r2.onupgradeneeded = function(ev) {
+    d2 = ev.target.result;
+    if (!d2.objectStoreNames.contains(S2)) {
+        d2.createObjectStore(S2, { keyPath: "id" });
+    }
+};
+
+r2.onsuccess = function(ev) {
+    d2 = ev.target.result;
+    l2();
+};
+
+function s2(id, vl) {
+    if (!d2) return;
+    const tx = d2.transaction([S2], "readwrite");
+    const st = tx.objectStore(S2);
+    st.put({ id: id, value: vl });
+}
+
+function l2() {
+    const tx = d2.transaction([S2], "readonly");
+    const st = tx.objectStore(S2);
+    const ra = st.getAll();
+    ra.onsuccess = function() {
+        ra.result.forEach(it => {
+            const el = document.getElementById(it.id);
+            if (el) el.value = it.value;
+        });
+    };
+}
+
+document.querySelectorAll(".cat-grid textarea").forEach(ta => {
+    ta.addEventListener("input", () => s2(ta.id, ta.value));
+});
+</script>
+</body>
+</html>
